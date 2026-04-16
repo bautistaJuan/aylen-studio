@@ -153,6 +153,53 @@ const Academy = () => (
   </section>
 );
 
+const TikTokCarousel = () => {
+  const videos = [
+    { title: "Antes y después uñas", bg: "bg-rose-200" },
+    { title: "Proceso de lifting", bg: "bg-rose-300" },
+    { title: "Resultado final clienta", bg: "bg-rose-400" },
+    { title: "Esmaltado perfecto", bg: "bg-rose-200" }
+  ];
+
+  return (
+    <section className="py-20 px-6 md:px-12 bg-white overflow-hidden border-t border-rose-50">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-serif text-neutral-900 mb-4">Mirá mis trabajos en TikTok</h2>
+          <p className="text-neutral-600">Videos reales, resultados reales</p>
+        </div>
+        
+        {/* Carrusel (Scroll horizontal en mobile, Grid en desktop) */}
+        <div className="flex overflow-x-auto gap-4 pb-8 snap-x snap-mandatory md:grid md:grid-cols-4 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden">
+          {videos.map((v, i) => (
+            <div key={i} className="min-w-[200px] w-[200px] md:w-auto h-[350px] rounded-2xl relative overflow-hidden group snap-center shrink-0 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              {/* Card visual simulando cover de TikTok */}
+              <div className={`w-full h-full ${v.bg} flex items-center justify-center`}>
+                <svg className="w-12 h-12 text-white/50 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div className="absolute bottom-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                <p className="text-white font-medium text-sm drop-shadow-md">{v.title}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center flex justify-center">
+          <a 
+            href="https://tiktok.com/@aylenbeauty" 
+            target="_blank" 
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 bg-black text-white px-8 py-3 rounded-full font-semibold hover:bg-neutral-800 transition-colors shadow-lg hover:scale-105 active:scale-95"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.37-1.16 4.74-2.95 6.22-1.79 1.48-4.25 2.14-6.52 1.77-2.27-.37-4.32-1.8-5.46-3.79-1.13-1.99-1.28-4.43-.37-6.57.91-2.14 2.82-3.83 5.06-4.48 2.24-.65 4.76-.23 6.67 1.05v-4.14c-1.04-.32-2.13-.42-3.21-.36-1.94.11-3.83.99-5.18 2.4-1.35 1.42-2.02 3.4-2.07 5.37-.05 1.97.52 3.96 1.79 5.43 1.27 1.47 3.12 2.36 5.09 2.5 1.97.13 3.96-.39 5.5-1.57 1.54-1.18 2.5-2.99 2.66-4.96.11-2.09.05-4.18.06-6.27-.01-3.26-.01-6.52-.01-9.78Z"/></svg>
+            Ver más en TikTok
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const Testimonials = () => {
   const reviews = [
     { name: "Luciana G.", text: "Excelente atención y los materiales duran un montón. ¡El estudio es divino! Súper recomendada." },
@@ -216,8 +263,23 @@ const FloatingWhatsApp = () => (
 const Footer = () => (
   <footer className="bg-white py-12 border-t border-rose-100 text-center" id="contacto">
     <div className="max-w-4xl mx-auto px-6">
-      <h3 className="text-2xl font-serif text-rose-900 mb-2">Aylen Beauty</h3>
-      <p className="text-neutral-500 text-sm mb-6">José C. Paz, Buenos Aires. <br/> Atención con turno previo.</p>
+      <div className="mb-12 w-full">
+         <h4 className="font-serif text-xl text-rose-900 mb-6 font-bold">¿Dónde nos encontramos?</h4>
+         <div className="w-full h-[250px] md:h-[350px] rounded-2xl overflow-hidden border border-rose-100 shadow-md">
+           <iframe 
+             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105151.7891823015!2d-58.8475283431698!3d-34.508537675124036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc997dbe226e63%3A0xe8c13032d8de45bc!2sJos%C3%A9%20C.%20Paz%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+             width="100%" 
+             height="100%" 
+             style={{border:0}} 
+             allowFullScreen="" 
+             loading="lazy" 
+             referrerPolicy="no-referrer-when-downgrade"
+           ></iframe>
+         </div>
+         <p className="text-neutral-500 text-sm mt-4">Atendemos de forma exclusiva con turno previo.</p>
+      </div>
+      <h3 className="text-2xl font-serif text-rose-900 mb-2 font-bold">Aylen Beauty</h3>
+      <p className="text-neutral-500 text-sm mb-6">Estudio & Academia • José C. Paz</p>
       <p className="text-sm text-neutral-400">© {new Date().getFullYear()} Aylen Beauty. Todos los derechos reservados.</p>
     </div>
   </footer>
@@ -232,6 +294,7 @@ export default function App() {
         <Process />
         <Services />
         <Academy />
+        <TikTokCarousel />
         <Testimonials />
         <FinalCTA />
       </main>
